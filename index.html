@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حسابات الأغنام</title>
+<meta name="description" content="حسابات المزرعة: دفعات ومبيعات ومصاريف ونافق">
+<meta name="theme-color" content="#12203B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="الأغنام">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="appbar">
+  <div class="appbar-top">
+    <div class="appbar-brand">
+      <span class="logo">🐐</span>
+      <div>
+        <div class="appbar-title">حسابات الأغنام</div>
+        <div class="appbar-sub" id="topbar-sub">المزرعة</div>
+      </div>
+    </div>
+    <div class="appbar-actions">
+      <span class="date-chip" id="date-chip">اليوم</span>
+      <button class="icon-btn" id="btn-settings" aria-label="الإعدادات">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.4l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 13.7H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= الرئيسية ================= -->
+  <section class="view" id="view-home">
+    <div class="balance-card">
+      <div class="balance-head">
+        <span>ربح الشهر</span>
+        <button class="link-btn" data-goto="reports">التفاصيل ‹</button>
+      </div>
+      <div class="balance-value" id="home-balance">0.00</div>
+      <div class="balance-sub">المبيعات ناقص الدفعات والمصاريف، للشهر الحالي</div>
+      <div class="balance-split">
+        <div><span>مبيعات الشهر</span><b id="home-sales">0.00</b></div>
+        <div><span>دفعات الشهر</span><b id="home-batches">0.00</b></div>
+        <div><span>مصاريف الشهر</span><b id="home-exp">0.00</b></div>
+      </div>
+    </div>
+
+    <div class="action-row two">
+      <button class="big-action green" data-add="sales">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        <span>بيعة جديدة</span>
+      </button>
+      <button class="big-action red" data-add="expenses">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        <span>مصروف جديد</span>
+      </button>
+    </div>
+
+    <div class="card tap" data-period="day" role="button" tabindex="0">
+      <div class="card-head"><h2>النهارده</h2><span class="pill" id="home-today-date">—</span></div>
+      <div class="grid3">
+        <div class="mini"><span>مبيعات</span><b id="home-today-sales">0.00</b></div>
+        <div class="mini"><span>مصاريف</span><b id="home-today-exp">0.00</b></div>
+        <div class="mini profit"><span>المكسب</span><b id="home-today-profit">0.00</b></div>
+      </div>
+      <div class="card-more">تقرير النهارده ‹</div>
+    </div>
+
+    <div class="card tap" data-period="month" role="button" tabindex="0">
+      <div class="card-head"><h2>الشهر ده</h2><span class="pill" id="home-month-label">—</span></div>
+      <div class="grid3">
+        <div class="mini"><span>مبيعات</span><b id="home-month-sales">0.00</b></div>
+        <div class="mini"><span>دفعات</span><b id="home-month-batches">0.00</b></div>
+        <div class="mini profit"><span>المكسب</span><b id="home-month-profit">0.00</b></div>
+      </div>
+      <div class="card-more">تقرير الشهر ‹</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>الرؤوس</h2><span class="pill" id="home-heads-pill">—</span></div>
+      <div class="grid3">
+        <div class="mini"><span>اتشرت</span><b id="home-heads-in">0</b></div>
+        <div class="mini"><span>اتبيعت</span><b id="home-heads-out">0</b></div>
+        <div class="mini"><span>نافق</span><b id="home-heads-dead">0</b></div>
+      </div>
+      <div class="drawer-net">الموجود دلوقتي: <b id="home-heads-now">0</b> رأس</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>عمليات النهارده</h2><button class="link-btn" data-goto="ops">الكل ‹</button></div>
+      <div id="home-ops" class="op-list"></div>
+    </div>
+  </section>
+
+  <!-- ================= العمليات ================= -->
+  <section class="view" id="view-ops" hidden>
+    <div class="view-head">
+      <h1>العمليات</h1>
+      <button class="round-add" data-add="menu" aria-label="عملية جديدة">+</button>
+    </div>
+    <div class="filter-row" id="ops-type-filter">
+      <button class="chip on" data-ops-type="all">الكل</button>
+      <button class="chip" data-ops-type="sales">مبيعات</button>
+      <button class="chip" data-ops-type="batches">دفعات</button>
+      <button class="chip" data-ops-type="expenses">مصاريف</button>
+      <button class="chip" data-ops-type="deaths">نافق</button>
+    </div>
+    <div class="filter-row" id="ops-period-filter">
+      <button class="chip on" data-ops-period="all">كل الفترات</button>
+      <button class="chip" data-ops-period="day">النهارده</button>
+      <button class="chip" data-ops-period="week">الأسبوع</button>
+      <button class="chip" data-ops-period="month">الشهر</button>
+    </div>
+    <div class="card">
+      <div class="op-sum" id="ops-sum">—</div>
+      <div id="ops-list" class="op-list"></div>
+    </div>
+  </section>
+
+  <!-- ================= التقارير ================= -->
+  <section class="view" id="view-reports" hidden>
+    <div class="view-head"><h1>التقارير</h1></div>
+    <div class="seg" id="rep-period">
+      <button data-period="day">يومي</button>
+      <button data-period="week">أسبوعي</button>
+      <button class="on" data-period="month">شهري</button>
+    </div>
+    <div class="balance-card small">
+      <div class="balance-head"><span id="rep-label">الشهر ده</span></div>
+      <div class="balance-value" id="rep-profit">0.00</div>
+      <div class="balance-sub">الربح في الفترة</div>
+    </div>
+    <div class="card">
+      <div class="grid2">
+        <div class="mini"><span>مبيعات</span><b id="rep-sales">0.00</b></div>
+        <div class="mini"><span>دفعات</span><b id="rep-batches">0.00</b></div>
+        <div class="mini"><span>مصاريف</span><b id="rep-exp">0.00</b></div>
+        <div class="mini"><span>رؤوس اتباعت</span><b id="rep-heads">0</b></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>مبيعات آخر ١٤ يوم</h2></div>
+      <div class="bars" id="rep-bars"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>أعلى المصاريف</h2></div>
+      <div id="rep-top" class="top-list"></div>
+    </div>
+    <div class="report-actions">
+      <button class="btn btn-primary" id="btn-pdf">إنشاء تقرير PDF</button>
+      <button class="btn btn-ghost" id="btn-csv">تحميل CSV</button>
+    </div>
+    <div class="card print-area" id="rep-print-area" hidden>
+      <h2 class="print-title">تقرير حسابات الأغنام</h2>
+      <pre id="rep-print-text"></pre>
+    </div>
+  </section>
+
+  <!-- ================= المزيد ================= -->
+  <section class="view" id="view-more" hidden>
+    <div class="view-head"><h1>المزيد</h1></div>
+    <div class="card reminder" id="backup-reminder" hidden></div>
+    <div class="card menu-card">
+      <button class="menu-row" data-more="cats">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h10M4 18h7"/></svg>
+        <span>تصنيفات المصاريف</span><em id="more-cats-count">0</em>
+      </button>
+      <button class="menu-row" data-more="backup">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
+        <span>النسخ الاحتياطي</span><em id="more-backup-status">—</em>
+      </button>
+      <button class="menu-row" data-more="about">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+        <span>عن التطبيق</span>
+      </button>
+    </div>
+    <div class="card" id="more-panel" hidden></div>
+  </section>
+
+</main>
+
+<button class="fab" id="fab" aria-label="إضافة">+</button>
+
+<nav class="tabbar four">
+  <button class="tab active" data-view="home">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>
+    <span>الرئيسية</span>
+  </button>
+  <button class="tab" data-view="ops">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+    <span>العمليات</span>
+  </button>
+  <button class="tab" data-view="reports">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 19V9M12 19V5M19 19v-7"/></svg>
+    <span>التقارير</span>
+  </button>
+  <button class="tab" data-view="more">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg>
+    <span>المزيد</span>
+  </button>
+</nav>
+
+<div class="sheet-backdrop" id="pick-backdrop" hidden>
+  <div class="sheet sheet-compact">
+    <div class="sheet-head"><h3>إضافة عملية</h3><button type="button" class="icon-btn" id="pick-close">×</button></div>
+    <div class="sheet-body pick-list">
+      <button class="pick-btn green" data-add="sales">بيعة جديدة</button>
+      <button class="pick-btn red" data-add="expenses">مصروف جديد</button>
+      <button class="pick-btn grey" data-add="batches">دفعة جديدة</button>
+      <button class="pick-btn grey" data-add="deaths">نافق</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-backdrop" id="sheet-backdrop" hidden>
+  <form class="sheet" id="entry-form" novalidate>
+    <div class="sheet-head">
+      <h3 id="sheet-title">بيعة جديدة</h3>
+      <button type="button" class="icon-btn" id="sheet-close" aria-label="قفل">×</button>
+    </div>
+    <div class="sheet-body">
+      <input type="hidden" id="f-id">
+      <input type="hidden" id="f-kind">
+
+      <div class="amount-block">
+        <span class="amount-label">المبلغ</span>
+        <div class="amount-value" id="f-total">0.00</div>
+      </div>
+
+      <label class="field" id="wrap-name"><span>اسم الدفعة / المورد</span><input type="text" id="f-name" placeholder="دفعة أولى · مورد الأغنام" autocomplete="off"></label>
+
+      <div class="row2" id="wrap-heads-price">
+        <label class="field"><span>عدد الرؤوس</span><input type="number" id="f-heads" inputmode="numeric" step="1" min="0" placeholder="10"></label>
+        <label class="field" id="wrap-price"><span>سعر الرأس</span><input type="number" id="f-price" inputmode="decimal" step="50" min="0" placeholder="3000"></label>
+      </div>
+
+      <label class="field" id="wrap-exp-type" hidden><span>التصنيف</span><select id="f-type-exp"></select></label>
+      <label class="field" id="wrap-exp-amount" hidden><span>المبلغ</span><input type="number" id="f-exp-amount" inputmode="decimal" step="0.5" min="0" placeholder="3000"></label>
+
+      <div class="row2">
+        <label class="field"><span>التاريخ</span><input type="date" id="f-date"></label>
+        <label class="field"><span>ملاحظات</span><input type="text" id="f-note" placeholder="اختياري" autocomplete="off"></label>
+      </div>
+
+      <div class="form-error" id="form-error" hidden></div>
+    </div>
+    <div class="sheet-foot">
+      <button type="submit" class="btn btn-primary" id="btn-save">احفظ</button>
+      <button type="button" class="btn btn-ghost" id="btn-cancel">إلغاء</button>
+    </div>
+  </form>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
