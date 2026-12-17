@@ -94,6 +94,12 @@
       <div class="drawer-net">الموجود دلوقتي: <b id="home-heads-now">0</b> رأس</div>
     </div>
 
+    <div class="card tap" data-debt="out" role="button" tabindex="0">
+      <div class="card-head"><h2>الديون</h2><span class="pill" id="home-debt-count">0 عميل</span></div>
+      <div class="mini"><span>ليك عند الناس</span><b id="home-debt-out">0.00</b></div>
+      <div class="card-more">اعرض الأسماء ‹</div>
+    </div>
+
     <div class="card">
       <div class="card-head"><h2>عمليات النهارده</h2><button class="link-btn" data-goto="ops">الكل ‹</button></div>
       <div id="home-ops" class="op-list"></div>
@@ -165,6 +171,51 @@
   </section>
 
   <!-- ================= المزيد ================= -->
+  <section class="view" id="view-debt" hidden>
+    <div class="view-head">
+      <h1 id="debt-title">الديون</h1>
+      <button class="link-btn" data-goto="home">‹ الرئيسية</button>
+    </div>
+    <div class="balance-card small">
+      <div class="balance-head"><span id="debt-sub">إجمالي اللي ليك عند الناس</span></div>
+      <div class="balance-value" id="debt-total">0.00</div>
+      <div class="balance-sub" id="debt-note"></div>
+    </div>
+    <div class="card"><div id="debt-list" class="party-list"></div></div>
+    <div class="card" id="debt-settled-card" hidden>
+      <div class="card-head"><h2>مسددين بالكامل</h2></div>
+      <div id="debt-settled" class="party-list"></div>
+    </div>
+  </section>
+
+
+  <!-- ================= كشف حساب ================= -->
+  <section class="view" id="view-statement" hidden>
+    <div class="view-head">
+      <h1>كشف حساب</h1>
+      <button class="link-btn" id="stmt-back">‹ رجوع</button>
+    </div>
+    <div class="card" id="stmt-card">
+      <div class="stmt-head">
+        <div class="shop">حسابات الأغنام</div>
+        <div class="kind">كشف حساب عميل · مبيعات آجلة</div>
+      </div>
+      <div class="stmt-party"><b id="stmt-name">—</b><span id="stmt-date">—</span></div>
+      <div class="stmt-lines" id="stmt-lines"></div>
+      <div class="stmt-totals">
+        <div class="mini"><span>إجمالي الآجل</span><b id="stmt-credit">0.00</b></div>
+        <div class="mini"><span>المدفوع</span><b id="stmt-paid">0.00</b></div>
+        <div class="mini profit"><span>الباقي</span><b id="stmt-due">0.00</b></div>
+      </div>
+      <div class="stmt-close"><span id="stmt-state">الباقي على العميل</span><b id="stmt-due2">0.00</b></div>
+      <div class="stmt-foot" id="stmt-foot">—</div>
+    </div>
+    <div class="report-actions stmt-actions">
+      <button class="btn btn-primary" id="stmt-print">طباعة / PDF</button>
+      <button class="btn btn-ghost" id="stmt-back2">رجوع للديون</button>
+    </div>
+  </section>
+
   <section class="view" id="view-more" hidden>
     <div class="view-head"><h1>المزيد</h1></div>
     <div class="card reminder" id="backup-reminder" hidden></div>
@@ -242,6 +293,9 @@
         <label class="field" id="wrap-price"><span>سعر الرأس</span><input type="number" id="f-price" inputmode="decimal" step="50" min="0" placeholder="3000"></label>
       </div>
 
+      <label class="switch-row" id="wrap-credit" hidden><input type="checkbox" id="f-credit"><span>على الحساب (آجل) — بيتسجل دين على العميل</span></label>
+      <label class="field" id="wrap-cust" hidden><span>اسم العميل</span><input type="text" id="f-cust" placeholder="اسم العميل" autocomplete="off"></label>
+
       <label class="field" id="wrap-exp-type" hidden><span>التصنيف</span><select id="f-type-exp"></select></label>
       <label class="field" id="wrap-exp-amount" hidden><span>المبلغ</span><input type="number" id="f-exp-amount" inputmode="decimal" step="0.5" min="0" placeholder="3000"></label>
 
@@ -255,6 +309,53 @@
     <div class="sheet-foot">
       <button type="submit" class="btn btn-primary" id="btn-save">احفظ</button>
       <button type="button" class="btn btn-ghost" id="btn-cancel">إلغاء</button>
+    </div>
+  </form>
+</div>
+
+
+<!-- ============ sheet: حساب العميل ============ -->
+<div class="sheet-backdrop" id="party-backdrop" hidden>
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3 id="party-title">الحساب</h3>
+      <button type="button" class="icon-btn" id="party-close" aria-label="قفل">×</button>
+    </div>
+    <div class="sheet-body">
+      <div class="stmt-totals">
+        <div class="mini"><span>آجل</span><b id="party-credit">0.00</b></div>
+        <div class="mini"><span>مدفوع</span><b id="party-paid">0.00</b></div>
+        <div class="mini profit"><span>الباقي</span><b id="party-balance">0.00</b></div>
+      </div>
+      <div class="card-head" style="margin:14px 0 6px"><h2>الحركة</h2></div>
+      <div class="stmt-lines" id="party-lines"></div>
+    </div>
+    <div class="sheet-foot">
+      <button type="button" class="btn btn-primary" id="party-pay">تسجيل دفعة</button>
+      <button type="button" class="btn btn-ghost" id="party-stmt">كشف حساب</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ sheet: دفعة ============ -->
+<div class="sheet-backdrop" id="pay-backdrop" hidden>
+  <form class="sheet sheet-compact" id="pay-form" novalidate>
+    <div class="sheet-head">
+      <h3>تسجيل دفعة</h3>
+      <button type="button" class="icon-btn" id="pay-close" aria-label="قفل">×</button>
+    </div>
+    <div class="sheet-body">
+      <p class="panel-note" id="pay-who" style="margin:0 0 12px">—</p>
+      <label class="field"><span>المبلغ المدفوع</span><input type="number" id="pay-amount" inputmode="decimal" step="0.5" min="0" placeholder="0"></label>
+      <div class="row2">
+        <label class="field"><span>التاريخ</span><input type="date" id="pay-date"></label>
+        <label class="field"><span>ملاحظات</span><input type="text" id="pay-note" placeholder="اختياري" autocomplete="off"></label>
+      </div>
+      <div class="form-error" id="pay-error" hidden></div>
+    </div>
+    <div class="sheet-foot">
+      <button type="submit" class="btn btn-primary">سجّل الدفعة</button>
+      <button type="button" class="btn btn-ghost" id="pay-cancel">إلغاء</button>
     </div>
   </form>
 </div>

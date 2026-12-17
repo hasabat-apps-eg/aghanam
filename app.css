@@ -305,7 +305,7 @@ main { padding: 16px 14px 8px; max-width: 640px; margin: 0 auto; }
   .appbar, .tabbar, .fab, .filter-row, .seg, .report-actions, .toast { display: none !important; }
   body { background: #fff; padding: 0; }
   main { padding: 0; max-width: none; }
-  .view:not(#view-reports) { display: none !important; }
+  .view:not(#view-reports):not(#view-statement) { display: none !important; }
   .card, .balance-card { box-shadow: none; border-color: #ccc; break-inside: avoid; }
   #rep-print-area { display: block !important; border: 0; }
   #rep-print-area pre { white-space: pre-wrap; font-family: inherit; font-size: 12px; direction: rtl; }
@@ -348,3 +348,41 @@ main { padding: 16px 14px 8px; max-width: 640px; margin: 0 auto; }
 .qp:active { background: var(--navy); color: #fff; }
 .switch-row { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--muted); margin: 2px 0 12px; line-height: 1.5; }
 .switch-row input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--navy); flex: 0 0 auto; }
+
+/* ---------------- الديون · الأطراف · كشف الحساب ---------------- */
+.party-list { display: flex; flex-direction: column; }
+.party-row { display: flex; align-items: center; gap: 8px; padding: 11px 2px; border-bottom: 1px solid #F1EADD; }
+.party-row:last-child { border-bottom: 0; }
+.party-main { flex: 1 1 auto; min-width: 0; cursor: pointer; }
+.party-name { font-size: 14.5px; font-weight: 700; color: var(--navy); }
+.party-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.party-amt { font-size: 15px; font-weight: 700; color: var(--red); direction: ltr; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.party-amt.done { color: var(--muted); font-size: 13px; }
+.btn-pay { border: 0; background: var(--green-soft); color: var(--green); font: inherit; font-size: 12.5px; font-weight: 700; padding: 8px 12px; border-radius: 11px; cursor: pointer; flex: 0 0 auto; }
+.btn-pay:active { transform: scale(.97); }
+.stmt-head { text-align: center; padding: 2px 0 10px; border-bottom: 2px solid var(--line); margin-bottom: 8px; }
+.stmt-head .shop { font-size: 17px; font-weight: 700; color: var(--navy); }
+.stmt-head .kind { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.stmt-party { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 6px 2px 8px; border-bottom: 1px solid #F1EADD; }
+.stmt-party b { font-size: 15px; color: var(--navy); }
+.stmt-party span { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.stmt-lines { display: flex; flex-direction: column; padding: 2px 0; }
+.stmt-line { display: flex; align-items: baseline; gap: 7px; padding: 8px 2px; border-bottom: 1px dashed #EDE4D3; font-size: 13px; }
+.stmt-line:last-child { border-bottom: 0; }
+.stmt-line .d { color: var(--muted); font-size: 11.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.stmt-line .t { flex: 1 1 auto; min-width: 0; color: var(--navy); }
+.stmt-line .v { font-weight: 700; direction: ltr; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.stmt-line .v.cr { color: var(--red); }
+.stmt-line .v.dr { color: var(--green); }
+.pay-del { border: 0; background: var(--red-soft); color: var(--red); width: 28px; height: 28px; border-radius: 9px; cursor: pointer; flex: 0 0 auto; font-size: 12px; }
+.stmt-totals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.stmt-totals .mini b { font-size: 14px; }
+.stmt-close { margin-top: 10px; padding: 11px 13px; border-radius: 14px; background: #FFF4D9; border: 1px solid #EAD08C; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.stmt-close span { font-size: 13px; font-weight: 700; color: var(--navy); }
+.stmt-close b { font-size: 19px; color: var(--red); direction: ltr; font-variant-numeric: tabular-nums; }
+.stmt-foot { margin-top: 10px; text-align: center; font-size: 11px; color: var(--muted); }
+@media print {
+  .stmt-actions { display: none !important; }
+  .view#view-statement { display: block !important; }
+  #stmt-card { box-shadow: none; border-color: #ccc; }
+}

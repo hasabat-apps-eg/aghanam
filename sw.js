@@ -1,5 +1,5 @@
 /* حسابات جزاره الإمبراطور - service worker (offline shell) */
-const CACHE = 'aghanam-v1';
+const CACHE = 'aghanam-v2';
 const ASSETS = [
   './',
   './index.html',
