@@ -383,6 +383,5 @@ main { padding: 16px 14px 8px; max-width: 640px; margin: 0 auto; }
 .stmt-foot { margin-top: 10px; text-align: center; font-size: 11px; color: var(--muted); }
 @media print {
   .stmt-actions { display: none !important; }
-  .view#view-statement { display: block !important; }
   #stmt-card { box-shadow: none; border-color: #ccc; }
 }
