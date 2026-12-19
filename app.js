@@ -145,6 +145,12 @@
     $('#home-heads-now').textContent = h.in - h.out - h.dead;
     $('#home-heads-pill').textContent = 'الموجود ' + (h.in - h.out - h.dead);
     var owing = owingParties();
+    $('#home-bal-credit-out').textContent = money(debtsTotalOut());
+    $('#home-bal-stock').textContent = money(stockValue());
+    var cs = cashSummary();
+    var cashEl = $('#home-bal-cash');
+    cashEl.textContent = money(cs.net);
+    cashEl.className = cs.net < 0 ? 'neg' : '';
     $('#home-debt-out').textContent = money(debtsTotalOut());
     $('#home-debt-count').textContent = owing.length + ' عميل';
     var t = allOps().filter(function (x) { return x.e.date === today(); }).slice(0, 6);
@@ -474,6 +480,28 @@
       .sort(function (a, b) { return a.name < b.name ? -1 : 1; });
   }
   function debtsTotalOut() { return Math.round(sum(owingParties(), function (p) { return p.balance; }) * 100) / 100; }
+
+  /* ---------------- الكاش في الإيد والبضاعة في المخزن (من أول يوم) ---------------- */
+  function cashSummary() {
+    var cashIn = 0, cashOut = 0;
+    state.sales.forEach(function (e) {
+      if (e.credit) { if (e.settled) cashIn += Number(e.total) || 0; }
+      else cashIn += Number(e.total) || 0;
+    });
+    (state.payments || []).forEach(function (pm) { cashIn += Number(pm.amount) || 0; });
+    state.batches.forEach(function (e) { cashOut += Number(e.total) || 0; });
+    state.expenses.forEach(function (e) { cashOut += Number(e.amount) || 0; });
+    return { cashIn: cashIn, cashOut: cashOut, net: Math.round((cashIn - cashOut) * 100) / 100 };
+  }
+  function stockValue() {
+    var q = 0, val = 0;
+    state.batches.forEach(function (e) { q += Number(e.heads) || 0; val += Number(e.total) || 0; });
+    if (!(q > 0)) return 0;
+    var h = headCounts();
+    var left = h.in - h.out - h.dead;
+    if (left <= 0) return 0;
+    return Math.round(left * (val / q) * 100) / 100;
+  }
   function partyLines(p) {
     var lines = [];
     p.entries.forEach(function (e) {

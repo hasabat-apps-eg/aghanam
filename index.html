@@ -14,6 +14,19 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="الأغنام">
 <link rel="stylesheet" href="app.css">
+<style>
+/* ملخص الرئيسية: الآجل · صافي الكاش · بضاعة في المخزن */
+.balance-split.balances { margin-top: 10px; }
+.balance-split.two { grid-template-columns: repeat(2, 1fr); }
+.balance-split.one { grid-template-columns: 1fr; }
+.balance-split.one div { flex-direction: row; align-items: baseline; justify-content: space-between; }
+.balance-split.one b { font-size: 17px; }
+.cash-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.cash-row span { font-size: 12px; color: var(--muted); }
+.cash-row b { font-size: 19px; color: var(--navy); direction: ltr; text-align: right; font-variant-numeric: tabular-nums; }
+.cash-row b.neg { color: var(--red); }
+.cash-note { margin-top: 5px; font-size: 11px; line-height: 1.5; }
+</style>
 </head>
 <body>
 
@@ -51,6 +64,12 @@
         <div><span>دفعات الشهر</span><b id="home-batches">0.00</b></div>
         <div><span>مصاريف الشهر</span><b id="home-exp">0.00</b></div>
       </div>
+      <div class="balance-split balances two">
+        <div><span>آجل عند العملاء</span><b id="home-bal-credit-out">0.00</b></div>
+        <div><span>بضاعة في المخزن</span><b id="home-bal-stock">0.00</b></div>
+      </div>
+      <div class="cash-row"><span>صافي الكاش في الإيد</span><b id="home-bal-cash">0.00</b></div>
+      <div class="balance-sub cash-note">الآجل والبضاعة والكاش من أول يوم · الكاش = اللي حصّلته ناقص اللي دفعته</div>
     </div>
 
     <div class="action-row two">
